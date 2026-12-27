@@ -1,6 +1,6 @@
 /* =========================================================
    PORTOFOLIO — Script utama
-   Berisi: konfigurasi profil, data CV, animasi UI,
+   Berisi: konfigurasi profil, data CV, navigasi,
    dan generator PDF ATS-friendly (jsPDF + fallback cetak)
 ========================================================= */
 
@@ -10,10 +10,10 @@
    Nilai di sini otomatis dipakai di website DAN di PDF CV.
 ========================================================= */
 const PROFILE = {
-  name: "MUHAMMAD IQBAL",
+  name: "Muhammad Iqbal",
   title: "Programmer & IT Professional",
   email: "muhammad.iqbal998363@gmail.com",
-  phone: "+62 831-288-51226",
+  phone: "+62 831-2885-1226",
   location: "Kudus, Jawa Tengah, Indonesia",
   linkedin: "https://www.linkedin.com/in/mrcahjos/",
   github: "https://github.com/MRcahjos",
@@ -25,13 +25,10 @@ const PROFILE = {
 ========================================================= */
 const RESUME = {
   summary:
-    "Programmer dan IT Professional dengan pengalaman di bidang IT Support, pengembangan aplikasi, " +
-    "integrasi sistem, serta pengembangan Sistem Informasi Manajemen Rumah Sakit (SIMRS). " +
-    "Terbiasa menangani permasalahan teknis hardware dan software, pengelolaan infrastruktur IT, " +
-    "pengembangan aplikasi berbasis web, integrasi sistem dengan layanan eksternal (Satu Sehat, E-Klaim), " +
-    "serta implementasi sistem sesuai kebutuhan dan regulasi rumah sakit. Melakukan analisis kebutuhan, " +
-    "pengembangan fitur, integrasi, troubleshooting, pengujian, dan dokumentasi hingga aplikasi berjalan " +
-    "sesuai kebutuhan pengguna.",
+    "Programmer PHP dan Laravel dengan pengalaman mengembangkan Sistem Informasi Manajemen Rumah Sakit " +
+    "(SIMRS) serta mengintegrasikannya dengan Satu Sehat dan E-Klaim. Aplikasi bridging E-Klaim yang " +
+    "dikembangkan berhasil lolos Onboarding E-Klaim Kementerian Kesehatan RI. Terbiasa menangani analisis " +
+    "kebutuhan, pengembangan fitur, pengujian, dokumentasi, dan troubleshooting, dengan latar belakang IT Support.",
 
   experience: [
     {
@@ -39,9 +36,8 @@ const RESUME = {
       company: "Rumah Sakit 'Aisyiyah Kudus",
       period: "Mei 2025 - Sekarang",
       bullets: [
-        "Mengembangkan dan memelihara aplikasi SIMRS untuk menunjang pelayanan dan administrasi rumah sakit.",
-        "Mengembangkan modul Laboratorium, Radiologi, Fisioterapi, Hemodialisis, Instalasi Bedah Sentral (IBS), " +
-          "Instalasi Gawat Darurat (IGD), Kasir Rumah Sakit, dan berbagai modul penunjang operasional lainnya.",
+        "Mengembangkan dan memelihara 7+ modul SIMRS: Laboratorium, Radiologi, Fisioterapi, Hemodialisis, " +
+          "Instalasi Bedah Sentral (IBS), Instalasi Gawat Darurat (IGD), Kasir, dan modul penunjang lainnya.",
         "Terlibat mulai dari analisis kebutuhan pengguna, perancangan alur sistem, pengembangan fitur, " +
           "integrasi database, pengujian, troubleshooting, hingga implementasi sistem.",
         "Membangun bridging SIMRS dengan platform eksternal: Satu Sehat (Kementerian Kesehatan RI) dan E-Klaim BPJS.",
@@ -50,13 +46,21 @@ const RESUME = {
     {
       role: "IT Support",
       company: "PT Sembilan Matahari Sakti",
-      period: "Kontrak 4 Bulan",
+      period: "Juli 2024 - Oktober 2024 (kontrak 4 bulan)",
       bullets: [
         "Melakukan pengecekan dan monitoring jaringan secara rutin serta menangani permasalahan teknis pengguna.",
         "Troubleshooting dan perbaikan perangkat komputer/laptop, printer, dan pengecekan perangkat keras.",
         "Instalasi, konfigurasi, dan troubleshooting software.",
         "Inventarisasi dan dokumentasi seluruh aset IT serta pembuatan log harian aktivitas IT Support.",
       ],
+    },
+  ],
+
+  education: [
+    {
+      degree: "S1 Teknik Informatika",
+      school: "Universitas Muria Kudus",
+      detail: "Lulus 2023 | IPK 3,78",
     },
   ],
 
@@ -92,25 +96,39 @@ const RESUME = {
         "Membantu proses persiapan sistem untuk mengikuti proses Onboarding E-Klaim.",
       ],
     },
+    {
+      name: "MyKasir - Aplikasi Kasir Toko (Proyek Pribadi)",
+      meta: "Laravel, PostgreSQL | https://github.com/MRcahjos/MyKasir",
+      bullets: [
+        "Aplikasi kasir dengan modul pembelian, stok, piutang, pengeluaran, dan laporan laba.",
+        "REST API dengan autentikasi token Laravel Sanctum, dokumentasi endpoint, dan pengujian otomatis.",
+      ],
+    },
   ],
 
   skills: {
+    Teknologi: [
+      "PHP",
+      "Laravel",
+      "SQL Server",
+      "PostgreSQL",
+      "REST API",
+      "FHIR",
+    ],
     "Software Development": [
       "Web Application Development",
       "Backend Development",
-      "REST API Integration",
       "Database Management",
+      "System Analysis",
       "System Integration",
-      "System Maintenance",
-      "Troubleshooting",
+      "System Testing",
+      "Technical Documentation",
     ],
     "Healthcare IT": [
       "SIMRS Development",
       "Satu Sehat Integration",
-      "FHIR",
       "E-Klaim Integration",
       "BPJS Claim System",
-      "Healthcare Data Integration",
       "Laboratory Information System",
       "Radiology Information System",
     ],
@@ -120,28 +138,9 @@ const RESUME = {
       "Network Troubleshooting",
       "Printer Troubleshooting",
       "IT Asset Management",
-      "IT Documentation",
       "User Technical Support",
     ],
-    "Professional Skills": [
-      "Problem Solving",
-      "System Analysis",
-      "Technical Documentation",
-      "System Testing",
-      "User Support",
-      "Technical Consultation",
-      "API Integration",
-    ],
   },
-
-  highlights: [
-    "Berhasil lolos proses Onboarding E-Klaim dari Kementerian Kesehatan Republik Indonesia.",
-    "Mengembangkan integrasi modul Laboratorium dan Radiologi dengan Satu Sehat Kemenkes RI (API dan FHIR).",
-    "Mengembangkan aplikasi Smart Claim untuk bridging SIMRS dengan E-Klaim guna mendukung klaim pasien BPJS.",
-    "Dipercaya sebagai konsultan teknis bridging E-Klaim untuk software house pengembang SIMRS.",
-    "Mengembangkan 7+ modul SIMRS: Laboratorium, Radiologi, Fisioterapi, Hemodialisis, IBS, IGD, dan Kasir.",
-    "Pengalaman lengkap dari IT Support hingga pengembangan dan integrasi sistem rumah sakit.",
-  ],
 };
 
 /* =========================================================
@@ -150,7 +149,11 @@ const RESUME = {
 function fillProfile() {
   document.querySelectorAll("[data-profile]").forEach((el) => {
     const key = el.getAttribute("data-profile");
-    if (PROFILE[key]) el.textContent = PROFILE[key];
+    // tautan ditampilkan ringkas, tanpa https://www. dan garis miring akhir
+    if (PROFILE[key])
+      el.textContent = PROFILE[key]
+        .replace(/^https?:\/\/(www\.)?/, "")
+        .replace(/\/$/, "");
   });
 
   document.querySelectorAll("[data-profile-href]").forEach((el) => {
@@ -169,68 +172,34 @@ function fillProfile() {
 }
 
 /* =========================================================
-   4. EFEK TYPEWRITER DI HERO
-========================================================= */
-const ROLES = [
-  "Programmer",
-  "IT Professional",
-  "System Integrator",
-  "IT Support",
-  "Technical Consultant",
-];
-
-function initTypewriter() {
-  const el = document.getElementById("typewriter");
-  if (!el) return;
-  let roleIdx = 0,
-    charIdx = 0,
-    deleting = false;
-
-  function tick() {
-    const word = ROLES[roleIdx];
-    charIdx += deleting ? -1 : 1;
-    el.textContent = word.slice(0, charIdx);
-
-    let delay = deleting ? 45 : 95;
-    if (!deleting && charIdx === word.length) {
-      delay = 1800;
-      deleting = true;
-    } else if (deleting && charIdx === 0) {
-      deleting = false;
-      roleIdx = (roleIdx + 1) % ROLES.length;
-      delay = 350;
-    }
-    setTimeout(tick, delay);
-  }
-  setTimeout(tick, 700);
-}
-
-/* =========================================================
-   5. NAVBAR: scroll, menu mobile, link aktif
+   4. NAVBAR: menu mobile, link aktif
 ========================================================= */
 function initNavbar() {
-  const navbar = document.getElementById("navbar");
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.getElementById("navLinks");
 
-  const onScroll = () =>
-    navbar.classList.toggle("scrolled", window.scrollY > 30);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  hamburger.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
+  const setMenu = (open) => {
+    navLinks.classList.toggle("open", open);
     hamburger.classList.toggle("open", open);
     hamburger.setAttribute("aria-expanded", String(open));
-  });
+    hamburger.setAttribute(
+      "aria-label",
+      open ? "Tutup menu navigasi" : "Buka menu navigasi",
+    );
+  };
 
-  navLinks.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      hamburger.classList.remove("open");
-      hamburger.setAttribute("aria-expanded", "false");
-    }),
+  hamburger.addEventListener("click", () =>
+    setMenu(!navLinks.classList.contains("open")),
   );
+  navLinks
+    .querySelectorAll("a")
+    .forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenu(false);
+      hamburger.focus();
+    }
+  });
 
   // sorot link nav sesuai section yang terlihat
   const sections = document.querySelectorAll(
@@ -256,25 +225,7 @@ function initNavbar() {
 }
 
 /* =========================================================
-   6. ANIMASI REVEAL SAAT SCROLL
-========================================================= */
-function initReveal() {
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 },
-  );
-  document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-}
-
-/* =========================================================
-   7. GENERATOR PDF ATS-FRIENDLY (jsPDF)
+   5. GENERATOR PDF ATS-FRIENDLY (jsPDF)
    - Teks asli (bukan gambar) → bisa dibaca ATS
    - Satu kolom, font standar Helvetica, tanpa tabel/gambar
    - Heading section standar: Ringkasan, Pengalaman, Keahlian, dll.
@@ -326,7 +277,7 @@ function buildPdfDoc() {
   }
 
   function sectionHeading(title) {
-    ensureSpace(18);
+    ensureSpace(32); // judul selalu sehalaman dengan isi pertamanya
     y += 4.5;
     doc.setFont(FONT, "bold");
     doc.setFontSize(11);
@@ -336,7 +287,7 @@ function buildPdfDoc() {
     doc.setDrawColor(175, 185, 200);
     doc.setLineWidth(0.4);
     doc.line(M, y, PAGE_W - M, y);
-    y += 4;
+    y += 5.2;
   }
 
   function entryHeading(title, subtitle) {
@@ -363,6 +314,7 @@ function buildPdfDoc() {
     const BX = M + 3; // posisi bullet
     const TX = M + 7.5; // posisi teks (hanging indent)
     const lines = doc.splitTextToSize(str, MAX_W - (TX - M));
+    ensureSpace(h * lines.length); // satu poin tidak terpotong antar halaman
     lines.forEach((line, i) => {
       ensureSpace(h);
       if (i === 0) doc.text("\u2022", BX, y);
@@ -373,7 +325,7 @@ function buildPdfDoc() {
   }
 
   /* ----- Header CV ----- */
-  writeText(PROFILE.name, { size: 17, style: "bold", gapAfter: 0.6 });
+  writeText(PROFILE.name.toUpperCase(), { size: 17, style: "bold", gapAfter: 0.6 });
   writeText(PROFILE.title.toUpperCase(), {
     size: 10.5,
     style: "bold",
@@ -396,6 +348,13 @@ function buildPdfDoc() {
   sectionHeading("Ringkasan Profesional");
   writeText(RESUME.summary, { gapAfter: 1 });
 
+  /* ----- Keahlian ----- */
+  sectionHeading("Keahlian");
+  Object.entries(RESUME.skills).forEach(([category, items]) => {
+    writeText(`${category}:`, { size: 10, style: "bold", gapAfter: 0.2 });
+    writeText(`${items.join(", ")}.`, { gapAfter: 1.4 });
+  });
+
   /* ----- Pengalaman Profesional ----- */
   sectionHeading("Pengalaman Profesional");
   RESUME.experience.forEach((e) => {
@@ -403,6 +362,12 @@ function buildPdfDoc() {
     e.bullets.forEach(bullet);
     y += 1.5;
   });
+
+  /* ----- Pendidikan ----- */
+  sectionHeading("Pendidikan");
+  RESUME.education.forEach((e) =>
+    entryHeading(`${e.degree} — ${e.school}`, e.detail),
+  );
 
   /* ----- Proyek & Integrasi Utama ----- */
   sectionHeading("Proyek & Integrasi Utama");
@@ -412,22 +377,11 @@ function buildPdfDoc() {
     y += 1.5;
   });
 
-  /* ----- Keahlian ----- */
-  sectionHeading("Keahlian");
-  Object.entries(RESUME.skills).forEach(([category, items]) => {
-    writeText(`${category}:`, { size: 10, style: "bold", gapAfter: 0.2 });
-    writeText(`${items.join(", ")}.`, { gapAfter: 1.4 });
-  });
-
-  /* ----- Prestasi Utama ----- */
-  sectionHeading("Prestasi Utama");
-  RESUME.highlights.forEach(bullet);
-
   return doc;
 }
 
 /* =========================================================
-   8. VERSI CETAK (fallback offline: Ctrl+P → Save as PDF)
+   6. VERSI CETAK (fallback offline: Ctrl+P → Save as PDF)
 ========================================================= */
 function buildPrintResume() {
   const host = document.getElementById("print-resume");
@@ -448,6 +402,15 @@ function buildPrintResume() {
     )
     .join("");
 
+  const eduHtml = RESUME.education
+    .map(
+      (e) => `
+    <h3>${e.degree} — ${e.school}</h3>
+    <p class="pr-sub">${e.detail}</p>
+  `,
+    )
+    .join("");
+
   const projHtml = RESUME.projects
     .map(
       (p) => `
@@ -464,23 +427,21 @@ function buildPrintResume() {
     )
     .join("");
 
-  const highlightHtml = `<ul>${RESUME.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>`;
-
   host.innerHTML = `
-    <h1>${PROFILE.name}</h1>
+    <h1>${PROFILE.name.toUpperCase()}</h1>
     <p class="pr-role">${PROFILE.title}</p>
     <p class="pr-contact">${contact}</p>
     ${links ? `<p class="pr-contact">${links}</p>` : ""}
     <h2>Ringkasan Profesional</h2>
     <p>${RESUME.summary}</p>
-    <h2>Pengalaman Profesional</h2>
-    ${expHtml}
-    <h2>Proyek &amp; Integrasi Utama</h2>
-    ${projHtml}
     <h2>Keahlian</h2>
     ${skillsHtml}
-    <h2>Prestasi Utama</h2>
-    ${highlightHtml}
+    <h2>Pengalaman Profesional</h2>
+    ${expHtml}
+    <h2>Pendidikan</h2>
+    ${eduHtml}
+    <h2>Proyek &amp; Integrasi Utama</h2>
+    ${projHtml}
   `;
   host.dataset.built = "1";
 }
@@ -491,7 +452,7 @@ function printCV() {
 }
 
 /* =========================================================
-   9. DOWNLOAD CV — jsPDF jika tersedia, fallback cetak
+   7. DOWNLOAD CV — jsPDF jika tersedia, fallback cetak
 ========================================================= */
 function downloadCV() {
   if (window.jspdf && window.jspdf.jsPDF) {
@@ -500,7 +461,7 @@ function downloadCV() {
       const safeName =
         PROFILE.name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") ||
         "Portofolio";
-      doc.save(`CV ${safeName} (ATS-Friendly).pdf`);
+      doc.save(`CV-${safeName}.pdf`);
       return;
     } catch (err) {
       console.error("Gagal membuat PDF, beralih ke mode cetak:", err);
@@ -511,13 +472,14 @@ function downloadCV() {
 }
 
 /* =========================================================
-   10. INISIALISASI
+   8. INISIALISASI
 ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
   fillProfile();
-  initTypewriter();
   initNavbar();
-  initReveal();
+
+  // Ctrl+P langsung mencetak versi CV, bukan halaman kosong
+  window.addEventListener("beforeprint", buildPrintResume);
 
   document
     .querySelectorAll("[data-cv-download]")

@@ -9,7 +9,7 @@ Website portofolio pribadi (HTML + CSS + JS murni, tanpa framework) dengan fitur
 MyPorto/
 ├── index.html      # Struktur halaman
 ├── css/style.css   # Seluruh styling (termasuk versi cetak CV)
-├── js/main.js      # Konfigurasi profil, data CV, animasi, generator PDF
+├── js/main.js      # Konfigurasi profil, data CV, navigasi, generator PDF
 └── README.md
 ```
 
@@ -36,14 +36,17 @@ const PROFILE = {
 };
 ```
 
-Nilai di objek ini otomatis tampil di website **dan** di PDF CV.
+Nilai di objek ini otomatis tampil di website **dan** di PDF CV. Nama dan kontak
+juga tertulis langsung di `index.html` (judul, deskripsi, dan isi awal halaman),
+jadi perbarui keduanya bila data berubah.
 
-Isi CV (ringkasan, pengalaman, proyek, keahlian, prestasi) ada di objek `RESUME`
-di bawahnya — juga dipakai untuk PDF dan versi cetak.
+Isi CV (ringkasan, keahlian, pengalaman, pendidikan, proyek) ada di objek `RESUME`
+di bawahnya — dipakai untuk PDF dan versi cetak. Teks pengalaman, proyek, dan
+keahlian yang tampil di website diedit langsung di `index.html`.
 
 ## Download CV (PDF ATS-Friendly)
 
-Tombol **"Download CV (PDF — ATS-Friendly)"** bekerja dengan dua cara:
+Tombol **"Download CV"** bekerja dengan dua cara:
 
 1. **Online** — library jsPDF (via CDN) membuat PDF langsung ter-download.
 2. **Offline / CDN gagal** — otomatis fallback ke dialog cetak browser;
@@ -55,11 +58,13 @@ Tombol **"Download CV (PDF — ATS-Friendly)"** bekerja dengan dua cara:
   di-parsa sistem ATS (Applicant Tracking System).
 - Layout **satu kolom**, font standar (Helvetica/Arial), tanpa tabel,
   tanpa gambar, tanpa grafik.
-- Struktur section standar: Ringkasan Profesional → Pengalaman Profesional →
-  Proyek → Keahlian → Prestasi.
+- Struktur section standar: Ringkasan Profesional → Keahlian →
+  Pengalaman Profesional → Pendidikan → Proyek.
 - Kontak ditulis sebagai teks biasa di bagian atas.
 
 ## Menambah Pendidikan/Sertifikasi (opsional)
 
-Tambahkan di objek `RESUME` pada `js/main.js` (mis. array `education`),
-lalu render di `buildPdfDoc()` dan `buildPrintResume()`.
+Pendidikan untuk CV ada di array `education` pada objek `RESUME` di `js/main.js`;
+yang tampil di website ada di bagian Pendidikan pada `index.html`. Untuk
+sertifikasi, tambahkan array baru lalu render di `buildPdfDoc()` dan
+`buildPrintResume()`.
